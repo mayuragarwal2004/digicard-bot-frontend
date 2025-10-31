@@ -1,25 +1,21 @@
 import React from 'react';
-import logo from './logo.svg';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import ChatInterface from './components/ChatInterface';
+import DigiCardView from './components/DigiCardView';
+import PhoneLogin from './components/PhoneLogin';
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="App">
+        <Routes>
+          <Route path="/" element={<PhoneLogin />} />
+          <Route path="/chat/:phoneNumber" element={<ChatInterface />} />
+          <Route path="/card/:userId" element={<DigiCardView />} />
+        </Routes>
+      </div>
+    </Router>
   );
 }
 
